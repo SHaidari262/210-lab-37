@@ -2,10 +2,12 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
 
-int sum_ascii(string code) {
+int gen_hash_index(string code) {
     int sum = 0;
 
     for (char c : code) {
@@ -23,16 +25,33 @@ int main() {
         return 1;
     }
 
+    map<int, list<string>> hash_table;
     string code;
-    long long total_sum = 0;
+
+
 
     while (file >> code) {
-        total_sum += sum_ascii(code);
+        int index =gen_hash_index(code);
+        hash_table[index].push_back(code);
     }
 
     file.close();
 
-    cout << "grand total: " << total_sum << endl;
+    int count = 0;
+
+    for ( const auto& entry : hash_table) {
+     if (count == 100) {
+            break;
+        }
+        cout << entry.first << ": ";
+
+        for (const string& code : entry.second) {
+            cout << code << " ";
+        }
+        cout << endl;
+        count++;
+
+    }
 
     return 0;
 }
