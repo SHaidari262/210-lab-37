@@ -17,9 +17,26 @@ int gen_hash_index(string code) {
     return sum;
 }
 
-int main() {
-    ifstream file("lab-37-data-3.txt");
+// miilestone 1 : first 100 hash table entries
+void print_hash_table(const map<int, list<string>>& hash_table) {
+    int count = 0;
 
+    for (const auto& entry : hash_table) {
+        if (count == 100) {
+            break;
+        }
+        cout << entry.first << ": ";
+
+        for (const string& code : entry.second) {
+            cout << code << " ";
+        }
+        cout << endl;
+        count++;
+    }
+}
+ int main() {
+    ifstream file("lab-37-data-3.txt");
+    
     if (!file) {
         cout << "Error opening file." << endl;
         return 1;
@@ -37,19 +54,15 @@ int main() {
 
     file.close();
 
-    int count = 0;
+    int choice;
 
-    for ( const auto& entry : hash_table) {
-     if (count == 100) {
-            break;
-        }
-        cout << entry.first << ": ";
+cout << "\n===== hash table menu =====" << endl;
+cout << "1.print first 100 entries" << endl;
+cout << "enter your choice: ";
+cin >> choice;
 
-        for (const string& code : entry.second) {
-            cout << code << " ";
-        }
-        cout << endl;
-        count++;
+if (choice == 1) {
+    print_hash_table(hash_table);
 
     }
 
