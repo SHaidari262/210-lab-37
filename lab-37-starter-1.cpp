@@ -111,12 +111,15 @@ int main() {
 
     int choice;
 
+// Milestone 6: Exit
+do {
     cout << "\n===== Hash Table Menu =====" << endl;
     cout << "1. Print first 100 entries" << endl;
     cout << "2. Search for a key" << endl;
     cout << "3. Add a key" << endl;
     cout << "4. Remove a key" << endl;
     cout << "5. Modify a key" << endl;
+    cout << "6. Exit" << endl;
     cout << "Enter your choice: ";
     cin >> choice;
 
@@ -157,10 +160,14 @@ int main() {
         cout << "Enter new key: ";
         cin >> new_key;
 
-        modify_key(hash_table, old_key, new_key);
+             modify_key(hash_table, old_key, new_key);
+    } else if (choice == 6) {
+        cout << "Goodbye!" << endl;
     } else {
         cout << "Invalid choice." << endl;
     }
 
+    } while (choice != 6);
+
     return 0;
-}   
+} 
