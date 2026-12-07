@@ -34,9 +34,25 @@ void print_hash_table(const map<int, list<string>>& hash_table) {
         count++;
     }
 }
- int main() {
+// milestone 2: search for a key 
+bool search_key(const map<int, list<string>>& hash_table, const string& key) {
+    int index = gen_hash_index(key);
+
+    auto it = hash_table.find(index);
+
+    if (it != hash_table.end()) {
+        for (const string& code : it->second) {
+            if (code == key) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+int main() {
     ifstream file("lab-37-data-3.txt");
-    
+
     if (!file) {
         cout << "Error opening file." << endl;
         return 1;
@@ -58,6 +74,7 @@ void print_hash_table(const map<int, list<string>>& hash_table) {
 
 cout << "\n===== hash table menu =====" << endl;
 cout << "1.print first 100 entries" << endl;
+cout << "2.search for a key" << endl;
 cout << "enter your choice: ";
 cin >> choice;
 
@@ -65,6 +82,21 @@ if (choice == 1) {
     print_hash_table(hash_table);
 
     }
+    else if (choice == 2) {
+        string key;
+
+        cout << "Enter key: ";
+        cin >> key;
+        
+
+        if (search_key(hash_table, key)) {
+            cout << "Key found in the hash table." << endl;
+        } else {
+            cout << "Key not found in the hash table." << endl;
+        }
+    } else {
+        cout << "Invalid choice." << endl;
+    }  
 
     return 0;
 }
