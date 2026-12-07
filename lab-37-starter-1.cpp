@@ -1,23 +1,21 @@
-
-#include <iostream>
+ #include <iostream>
 #include <string>
 #include <fstream>
 #include <map>
 #include <list>
 using namespace std;
 
-
 int gen_hash_index(string code) {
     int sum = 0;
 
     for (char c : code) {
-        sum += (int) c;
+        sum += (int)c;
     }
 
     return sum;
 }
 
-// miilestone 1 : first 100 hash table entries
+// Milestone 1: Print first 100 entries
 void print_hash_table(const map<int, list<string>>& hash_table) {
     int count = 0;
 
@@ -25,16 +23,19 @@ void print_hash_table(const map<int, list<string>>& hash_table) {
         if (count == 100) {
             break;
         }
+
         cout << entry.first << ": ";
 
         for (const string& code : entry.second) {
             cout << code << " ";
         }
+
         cout << endl;
         count++;
     }
 }
-// milestone 2: search for a key 
+
+// Milestone 2: Search for a key
 bool search_key(const map<int, list<string>>& hash_table, const string& key) {
     int index = gen_hash_index(key);
 
@@ -47,7 +48,19 @@ bool search_key(const map<int, list<string>>& hash_table, const string& key) {
             }
         }
     }
+
     return false;
+}
+
+// Milestone 3: Add a key
+void add_key(map<int, list<string>>& hash_table, const string& key) {
+    if (search_key(hash_table, key)) {
+        cout << "Key already exists." << endl;
+    } else {
+        int index = gen_hash_index(key);
+        hash_table[index].push_back(key);
+        cout << "Key added successfully." << endl;
+    }
 }
 
 int main() {
@@ -61,10 +74,8 @@ int main() {
     map<int, list<string>> hash_table;
     string code;
 
-
-
     while (file >> code) {
-        int index =gen_hash_index(code);
+        int index = gen_hash_index(code);
         hash_table[index].push_back(code);
     }
 
@@ -72,33 +83,36 @@ int main() {
 
     int choice;
 
-cout << "\n===== hash table menu =====" << endl;
-cout << "1.print first 100 entries" << endl;
-cout << "2.search for a key" << endl;
-cout << "enter your choice: ";
-cin >> choice;
+    cout << "\n===== Hash Table Menu =====" << endl;
+    cout << "1. Print first 100 entries" << endl;
+    cout << "2. Search for a key" << endl;
+    cout << "3. Add a key" << endl;
+    cout << "Enter your choice: ";
+    cin >> choice;
 
-if (choice == 1) {
-    print_hash_table(hash_table);
-
-    }
-    else if (choice == 2) {
+    if (choice == 1) {
+        print_hash_table(hash_table);
+    } else if (choice == 2) {
         string key;
 
         cout << "Enter key: ";
         cin >> key;
-        
 
         if (search_key(hash_table, key)) {
             cout << "Key found in the hash table." << endl;
         } else {
             cout << "Key not found in the hash table." << endl;
         }
+    } else if (choice == 3) {
+        string key;
+
+        cout << "Enter new key: ";
+        cin >> key;
+
+        add_key(hash_table, key);
     } else {
         cout << "Invalid choice." << endl;
-    }  
+    }
 
     return 0;
 }
-
-
