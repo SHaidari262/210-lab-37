@@ -62,6 +62,21 @@ void add_key(map<int, list<string>>& hash_table, const string& key) {
         cout << "Key added successfully." << endl;
     }
 }
+// milstone 4: remove a key
+void remove_key(map<int, list<string>>& hash_table, const string& key) {
+    if (search_key(hash_table, key)) {
+        int index = gen_hash_index(key);
+        hash_table[index].remove(key);
+
+
+        if (hash_table[index].empty()) {
+            hash_table.erase(index);
+        }
+        cout << "key removed successfully." << endl;
+    } else {
+        cout << "Key not found." << endl;
+    }
+}
 
 int main() {
     ifstream file("lab-37-data-3.txt");
@@ -87,6 +102,7 @@ int main() {
     cout << "1. Print first 100 entries" << endl;
     cout << "2. Search for a key" << endl;
     cout << "3. Add a key" << endl;
+    cout << "4. Remove a key" << endl;
     cout << "Enter your choice: ";
     cin >> choice;
 
@@ -110,6 +126,13 @@ int main() {
         cin >> key;
 
         add_key(hash_table, key);
+    } else if (choice == 4) {
+        string key;
+
+        cout << "Enter key to remove: ";
+        cin >> key;
+
+        remove_key(hash_table, key);
     } else {
         cout << "Invalid choice." << endl;
     }
