@@ -78,6 +78,19 @@ void remove_key(map<int, list<string>>& hash_table, const string& key) {
     }
 }
 
+// Milestone 5: Modify a key
+void modify_key(map<int, list<string>>& hash_table,
+                const string& old_key, const string& new_key) {
+    if (!search_key(hash_table, old_key)) {
+        cout << "Key not found." << endl;
+    } else if (search_key(hash_table, new_key)) {
+        cout << "New key already exists." << endl;
+    } else {
+        remove_key(hash_table, old_key);
+        add_key(hash_table, new_key);
+        cout << "Key modified successfully." << endl;
+    }
+}
 int main() {
     ifstream file("lab-37-data-3.txt");
 
@@ -103,6 +116,7 @@ int main() {
     cout << "2. Search for a key" << endl;
     cout << "3. Add a key" << endl;
     cout << "4. Remove a key" << endl;
+    cout << "5. Modify a key" << endl;
     cout << "Enter your choice: ";
     cin >> choice;
 
@@ -132,10 +146,21 @@ int main() {
         cout << "Enter key to remove: ";
         cin >> key;
 
-        remove_key(hash_table, key);
+            remove_key(hash_table, key);
+    } else if (choice == 5) {
+        string old_key;
+        string new_key;
+
+        cout << "Enter old key: ";
+        cin >> old_key;
+
+        cout << "Enter new key: ";
+        cin >> new_key;
+
+        modify_key(hash_table, old_key, new_key);
     } else {
         cout << "Invalid choice." << endl;
     }
 
     return 0;
-}
+}   
